@@ -163,4 +163,28 @@
     <value>Showing &lt;strong&gt;{0} spans&lt;/strong&gt;</value>
     <comment>{0} is a number. This is raw markup, so &lt;strong&gt; and &lt;/strong&gt; should not be modified</comment>
   </data>
+  <data name="TraceDetailDatabaseCallsHeader" xml:space="preserve">
+    <value>Database calls</value>
+  </data>
+  <data name="TraceDetailDatabaseCallsValue" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} is the number of database calls. {1} is their total duration.</comment>
+  </data>
+  <data name="TraceDetailDatabaseCallsTooltip" xml:space="preserve">
+    <value>Number of database calls and the sum of their durations. Parallel calls are each counted in full.</value>
+  </data>
+  <data name="TraceDetailErrorsHeader" xml:space="preserve">
+    <value>Errors</value>
+  </data>
+  <data name="TraceDetailErrorsValue" xml:space="preserve">
+    <value>{0} spans, {1} exceptions</value>
+    <comment>{0} is the number of spans with an error status. {1} is the number of exception events.</comment>
+  </data>
+  <data name="TraceDetailRepeatedQueryHeader" xml:space="preserve">
+    <value>Repeated query</value>
+  </data>
+  <data name="TraceDetailRepeatedQueryValue" xml:space="preserve">
+    <value>{0}×</value>
+    <comment>{0} is the number of times the same database query ran in the trace.</comment>
+  </data>
 </root>

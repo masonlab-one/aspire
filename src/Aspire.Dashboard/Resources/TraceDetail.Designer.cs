@@ -185,5 +185,67 @@ namespace Aspire.Dashboard.Resources {
                 return ResourceManager.GetString("TraceDetailTraceStartHeader", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Database calls.
+        /// </summary>
+        public static string TraceDetailDatabaseCallsHeader {
+            get {
+                return ResourceManager.GetString("TraceDetailDatabaseCallsHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ({1}).
+        /// </summary>
+        public static string TraceDetailDatabaseCallsValue {
+            get {
+                return ResourceManager.GetString("TraceDetailDatabaseCallsValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Number of database calls and the sum of their durations. Parallel calls are each counted in full..
+        /// </summary>
+        public static string TraceDetailDatabaseCallsTooltip {
+            get {
+                return ResourceManager.GetString("TraceDetailDatabaseCallsTooltip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Errors.
+        /// </summary>
+        public static string TraceDetailErrorsHeader {
+            get {
+                return ResourceManager.GetString("TraceDetailErrorsHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} spans, {1} exceptions.
+        /// </summary>
+        public static string TraceDetailErrorsValue {
+            get {
+                return ResourceManager.GetString("TraceDetailErrorsValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Repeated query.
+        /// </summary>
+        public static string TraceDetailRepeatedQueryHeader {
+            get {
+                return ResourceManager.GetString("TraceDetailRepeatedQueryHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}×.
+        /// </summary>
+        public static string TraceDetailRepeatedQueryValue {
+            get {
+                return ResourceManager.GetString("TraceDetailRepeatedQueryValue", resourceCulture);
+            }
+        }
     }
 }

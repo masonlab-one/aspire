@@ -39,6 +39,7 @@ public partial class TraceDetail : ComponentBase, IComponentWithTelemetry, IDisp
     private Subscription? _tracesSubscription;
     private int _maxDepth;
     private int _resourceCount;
+    private TraceInsights? _traceInsights;
     private List<OtlpResource> _resources = default!;
     private readonly List<string> _collapsedSpanIds = [];
     private string? _elementIdBeforeDetailsViewOpened;
@@ -235,8 +236,48 @@ public partial class TraceDetail : ComponentBase, IComponentWithTelemetry, IDisp
                 _maxDepth.ToString(CultureInfo.CurrentCulture)),
             new(
                 Loc[nameof(Dashboard.Resources.TraceDetail.TraceDetailTotalSpansHeader)],
-                trace.Spans.Count.ToString(CultureInfo.CurrentCulture))
+                trace.Spans.Count.ToString(CultureInfo.CurrentCulture)),
+            .. GetTraceInsightItems()
         ];
+    }
+
+    private IEnumerable<TraceDetailItem> GetTraceInsightItems()
+    {
+        if (_traceInsights is not { } insights)
+        {
+            yield break;
+        }
+
+        if (insights.DatabaseCallCount > 0)
+        {
+            yield return new(
+                Loc[nameof(Dashboard.Resources.TraceDetail.TraceDetailDatabaseCallsHeader)],
+                string.Format(
+                    CultureInfo.CurrentCulture,
+                    Loc[nameof(Dashboard.Resources.TraceDetail.TraceDetailDatabaseCallsValue)],
+                    insights.DatabaseCallCount,
+                    DurationFormatter.FormatDuration(insights.DatabaseCallDuration, CultureInfo.CurrentCulture)),
+                Loc[nameof(Dashboard.Resources.TraceDetail.TraceDetailDatabaseCallsTooltip)]);
+        }
+
+        if (insights.ErrorSpanCount > 0 || insights.ExceptionEventCount > 0)
+        {
+            yield return new(
+                Loc[nameof(Dashboard.Resources.TraceDetail.TraceDetailErrorsHeader)],
+                string.Format(
+                    CultureInfo.CurrentCulture,
+                    Loc[nameof(Dashboard.Resources.TraceDetail.TraceDetailErrorsValue)],
+                    insights.ErrorSpanCount,
+                    insights.ExceptionEventCount));
+        }
+
+        foreach (var repeatedQuery in insights.RepeatedQueries)
+        {
+            yield return new(
+                Loc[nameof(Dashboard.Resources.TraceDetail.TraceDetailRepeatedQueryHeader)],
+                string.Format(CultureInfo.CurrentCulture, Loc[nameof(Dashboard.Resources.TraceDetail.TraceDetailRepeatedQueryValue)], repeatedQuery.Count),
+                $"{OtlpHelpers.GetResourceName(repeatedQuery.Resource, _resources)}: {repeatedQuery.QueryText}");
+        }
     }
 
     protected override async Task OnParametersSetAsync()
@@ -321,6 +362,7 @@ public partial class TraceDetail : ComponentBase, IComponentWithTelemetry, IDisp
             PageViewModel.DurationFilterMatches = null;
             _maxDepth = 0;
             _resourceCount = 0;
+            _traceInsights = null;
             UpdateTraceActionsMenu();
             return;
         }
@@ -370,6 +412,7 @@ public partial class TraceDetail : ComponentBase, IComponentWithTelemetry, IDisp
             }
         }
         _resourceCount = apps.Count;
+        _traceInsights = TraceInsights.Create(trace);
 
         UpdateTraceActionsMenu();
     }
